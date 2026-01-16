@@ -30,10 +30,16 @@ const dbConfig = {
 };
 
 /* Conexão com o banco */
-sql.connect(dbConfig)
-  .then(() => console.log("✅ Banco conectado"))
-  .catch(err => console.error("❌ Erro ao conectar no banco:", err));
-
+const dbConfig = {
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    server: process.env.DB_SERVER,
+    database: process.env.DB_NAME,
+    options: {
+        encrypt: false,
+        trustServerCertificate: true
+    }
+};
 /* Rotas */
 app.use("/auth", authRoutes);
 app.use("/produtos", produtosRoutes);
