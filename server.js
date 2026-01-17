@@ -19,10 +19,10 @@ app.use("/imagens", express.static(path.join(__dirname, "imagens")));
 
 /* Configuração SQL Server */
 const dbConfig = {
-  user: "sa",
-  password: "Enc@ntoKids2026#@!",
-  server: "localhost",
-  database: "encantokids",
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  server: process.env.DB_SERVER,
+  database: process.env.DB_NAME,
   options: {
     encrypt: false,
     trustServerCertificate: true
@@ -30,16 +30,10 @@ const dbConfig = {
 };
 
 /* Conexão com o banco */
-const dbConfig = {
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    server: process.env.DB_SERVER,
-    database: process.env.DB_NAME,
-    options: {
-        encrypt: false,
-        trustServerCertificate: true
-    }
-};
+sql.connect(dbConfig)
+  .then(() => console.log("✅ Banco conectado"))
+  .catch(err => console.error("❌ Erro ao conectar no banco:", err));
+
 /* Rotas */
 app.use("/auth", authRoutes);
 app.use("/produtos", produtosRoutes);
@@ -52,5 +46,5 @@ app.get("/", (req, res) => {
 
 /* Start servidor */
 app.listen(PORT, () => {
-  console.log(`🚀 Backend rodando em http://localhost:${PORT}`);
+  console.log(`🚀 Backend rodando na porta ${PORT}`);
 });
