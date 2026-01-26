@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const sql = require("mssql");
 const path = require("path");
 
 const authRoutes = require("./routes/auth");
@@ -8,43 +7,24 @@ const pedidosRoutes = require("./routes/pedidos");
 const produtosRoutes = require("./routes/produtos");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 
 /* Middlewares */
 app.use(cors());
 app.use(express.json());
 
-/* Arquivos estáticos (imagens) */
+/* Arquivos estáticos */
 app.use("/imagens", express.static(path.join(__dirname, "imagens")));
-
-/* Configuração SQL Server */
-const dbConfig = {
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  server: process.env.DB_SERVER,
-  database: process.env.DB_NAME,
-  options: {
-    encrypt: false,
-    trustServerCertificate: true
-  }
-};
-
-/* Conexão com o banco */
-sql.connect(dbConfig)
-  .then(() => console.log("✅ Banco conectado"))
-  .catch(err => console.error("❌ Erro ao conectar no banco:", err));
 
 /* Rotas */
 app.use("/auth", authRoutes);
 app.use("/produtos", produtosRoutes);
 app.use("/pedidos", pedidosRoutes);
 
-/* Rota teste */
 app.get("/", (req, res) => {
   res.send("API Encanto Kids rodando 🚀");
 });
 
-/* Start servidor */
 app.listen(PORT, () => {
-  console.log(`🚀 Backend rodando na porta ${PORT}`);
+  console.log(`🚀 Backend rodando em http://localhost:${PORT}`);
 });
