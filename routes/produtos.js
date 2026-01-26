@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const sql = require("mssql");
 
-/* MOCK PARA PRODUÇÃO */
+/* MOCK PARA PRODUÇÃO (Render) */
 const MOCK_PRODUTOS = [
   {
     id: 1,
@@ -23,11 +23,14 @@ const MOCK_PRODUTOS = [
     nome: "Sandália Jurassic World",
     descricao: "Ideal para aventuras.",
     preco: 58,
-    imagem: "https://encantokids-backend.onrender.com/imagens/sandalia-jurassic-world-flip.jpg",
+    imagem:
+      "https://encantokids-backend.onrender.com/imagens/sandalia-jurassic-world-flip.jpg",
   },
 ];
 
-/* LISTA DE PRODUTOS */
+/* =========================
+   LISTA DE PRODUTOS
+========================= */
 router.get("/", async (req, res) => {
   if (process.env.NODE_ENV === "production") {
     return res.json(MOCK_PRODUTOS);
@@ -42,15 +45,19 @@ router.get("/", async (req, res) => {
   }
 });
 
-/* PRODUTO POR ID */
+/* =========================
+   PRODUTO POR ID
+========================= */
 router.get("/:id", async (req, res) => {
-  const { id } = req.params;
+  const id = Number(req.params.id);
 
   if (process.env.NODE_ENV === "production") {
-    const produto = MOCK_PRODUTOS.find(p => p.id === Number(id));
+    const produto = MOCK_PRODUTOS.find((p) => p.id === id);
+
     if (!produto) {
       return res.status(404).json({ erro: "Produto não encontrado" });
     }
+
     return res.json(produto);
   }
 
